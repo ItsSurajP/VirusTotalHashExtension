@@ -17,19 +17,55 @@ Most VirusTotal browser extensions upload downloaded files for scanning, which r
 - **Configurable File Filtering:** Scans all downloads by default (**Enable All**), or lets you restrict scans to specific categories (Executables, Scripts, Archives, Documents) and custom extensions.
 - **Dashboard & Toolbar Popup:** Opens a full Dashboard tab on first install for API key setup, filter settings, cache controls, and scan history (up to 100 entries). The toolbar popup shows recent scans, active filter mode, cache usage, and daily quota at a glance.
 
-## Installation (Unpacked)
+## Installation
 
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/ItsSurajP/VirusTotalHashExtension.git
-   ```
-2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`) in your Chromium browser.
-3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the project folder.
-5. On first install, the **Dashboard** tab will open automatically:
-   - Paste your free or premium [VirusTotal API key](https://www.virustotal.com/gui/my-apikey) and click **Save Key**.
-6. Go back to `chrome://extensions`, click **Details** on **VT Hash Checker**, and toggle on **Allow access to file URLs**.
-   - *This step is required so the extension can read completed downloads locally to compute their SHA-256 hash.*
+> *Note: The Chrome Web Store listing is currently pending review. In the meantime, you can install the extension manually using the latest release.*
+
+### Option 1: Download the Release ZIP (Recommended)
+1. Download `vt-hash-checker-v0.4.zip` from the [Latest Release](https://github.com/ItsSurajP/VirusTotalHashExtension/releases/latest) page.
+2. Extract the ZIP archive to a permanent folder on your computer (deleting or moving the folder later will break the extension).
+3. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`) and enable **Developer mode**.
+4. Click **Load unpacked** and select the extracted folder (the one containing `manifest.json`).
+
+### Option 2: Clone from Source
+```bash
+git clone [https://github.com/ItsSurajP/VirusTotalHashExtension.git](https://github.com/ItsSurajP/VirusTotalHashExtension.git)
+
+```
+
+## Post-Installation Setup
+
+Complete these steps after loading the extension so it can hash downloads and query VirusTotal automatically.
+
+### 1. Enable Local File Access (Required)
+
+Chromium blocks extensions from reading local files on disk by default.
+
+1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
+2. Find **VT Hash Checker** and click **Details**.
+3. Toggle on **Allow access to file URLs**.
+
+### 2. Add Your VirusTotal API Key (Required)
+
+1. Sign in to [VirusTotal](https://www.virustotal.com/) and copy your free v3 API key from your [API Key page](https://www.virustotal.com/gui/my-apikey).
+2. Click the **VT Hash Checker** icon in your toolbar → **Open Dashboard**.
+3. Paste your API key and save it. Your key stays in local browser storage and is only sent directly to `https://www.virustotal.com`.
+
+### 3. Pin the Extension Icon (Recommended)
+
+Click the puzzle-piece **Extensions** icon in your browser toolbar and click the **pin** icon next to **VT Hash Checker** for quick access to recent verdicts, quota status, and the Dashboard.
+
+### 4. Review Filtering & Upload Preferences (Optional)
+
+From the **Dashboard**, you can tailor how downloads are checked:
+
+- **File-type filtering:** Leave set to scan all downloads, or restrict checks to specific file categories and custom extensions (useful for saving daily API quota).
+- **Daily quota:** Free VirusTotal API keys default to **500 requests/day** (UTC). The extension tracks usage automatically and caches hashes for 24 hours (up to 512 entries) to avoid duplicate lookups.
+- **Unknown (`404`) files:** When a hash isn't on VirusTotal and the file is 650 MB or smaller, you'll get a prompt asking whether you want to upload it. Nothing is uploaded unless you explicitly click to do so.
+
+### 5. Quick Sanity Check
+
+Download a small harmless file (like a plain text file or PDF) to confirm the notification appears with a verdict or `404` prompt. Make sure desktop notifications are enabled for your browser in your OS settings if you don't see the popup.
 
 ## Testing
 
