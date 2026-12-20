@@ -388,7 +388,7 @@ chrome.downloads.onChanged.addListener(async (delta) => {
 
       chrome.notifications.create(notifId, {
         type: "basic",
-        iconUrl: "icon.png",
+        iconUrl: "icons/icon.png",
         title: "VirusTotal: Unknown File",
         message: `No record found for ${shortName}. Upload it for scanning? (Publicly shared on VT)`,
         requireInteraction: true,
@@ -662,7 +662,7 @@ async function notifyScanResult(shortName, stats, hashHex, fromCache) {
 
   chrome.notifications.create(notifId, {
     type: "basic",
-    iconUrl: "icon.png",
+    iconUrl: "icons/icon.png",
     title,
     message: `File: ${shortName}`,
     buttons: [{ title: "View on VirusTotal" }]
@@ -672,7 +672,7 @@ async function notifyScanResult(shortName, stats, hashHex, fromCache) {
 function notify(title, message) {
   chrome.notifications.create({
     type: "basic",
-    iconUrl: "icon.png",
+    iconUrl: "icons/icon.png",
     title,
     message
   });
