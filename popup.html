@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      width: 340px;
+      padding: 12px;
+      margin: 0;
+      background: #18181b;
+      color: #f4f4f5;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    h3 { margin: 0; font-size: 14px; }
+    button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #dashboardBtn { background: #3b82f6; color: #fff; }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #a1a1aa;
+      background: #202024;
+      padding: 7px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .warn {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #451a03;
+      color: #fde68a;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      background: #202024;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .history-main { min-width: 0; flex: 1; }
+    .history-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-sub { font-size: 10px; color: #a1a1aa; margin-top: 2px; }
+    .right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .badge-clean { background: #14532d; color: #86efac; }
+    .badge-suspicious { background: #713f12; color: #fde047; }
+    .badge-malicious { background: #7f1d1d; color: #fca5a5; }
+    .badge-unknown { background: #3f3f46; color: #e4e4e7; }
+    .badge-scanning { background: #1e3a8a; color: #93c5fd; }
+    .badge-error { background: #450a0a; color: #f87171; }
+    .vt-link {
+      color: #60a5fa;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .vt-link:hover { text-decoration: underline; }
+    .empty { color: #71717a; font-size: 12px; text-align: center; padding: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>VT Hash Checker</h3>
+    <button id="dashboardBtn">Dashboard</button>
+  </div>
+
+  <div class="meta">
+    <span id="filterSummary">Filter: All</span>
+    <span id="cacheSummary">Cache: 0/512</span>
+    <span id="quotaSummary">Today: 0/500</span>
+  </div>
+
+  <div id="apiKeyWarning" class="warn">
+    No VirusTotal API key set. Click <strong>Dashboard</strong> to configure one.
+  </div>
+  <div id="fileAccessWarning" class="warn">
+    "Allow access to file URLs" is disabled in extension details.
+  </div>
+
+  <div class="section-title">Recent Scans</div>
+  <div id="historyList" class="history-list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

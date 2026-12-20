@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VT Hash Checker — Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 28px 20px;
+      background: #121215;
+      color: #f4f4f5;
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #27272a;
+      padding-bottom: 14px;
+    }
+    .header-meta {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    h2 { margin: 0 0 12px 0; font-size: 15px; color: #e4e4e7; }
+    .card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .banner.info { background: #172554; color: #bfdbfe; border: 1px solid #1d4ed8; }
+    .banner.warn { background: #451a03; color: #fde68a; border: 1px solid #92400e; }
+    label { display: block; font-size: 13px; color: #a1a1aa; margin-bottom: 6px; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid #3f3f46;
+      background: #27272a;
+      color: #f4f4f5;
+      font-size: 13px;
+    }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-secondary { background: #3f3f46; color: #e4e4e7; }
+    .btn-danger { background: #7f1d1d; color: #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .status { font-size: 12px; min-height: 16px; margin-top: 8px; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .filter-options {
+      padding-left: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .filter-options.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #202024;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .cat-item small { display: block; color: #a1a1aa; font-size: 11px; margin-top: 2px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-header h2 { margin: 0; }
+    .meta-text { font-size: 12px; color: #a1a1aa; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #202024;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .history-main { min-width: 0; flex: 1; }
+    .history-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-sub { font-size: 11px; color: #a1a1aa; margin-top: 2px; }
+    .history-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-clean { background: #14532d; color: #86efac; }
+    .badge-suspicious { background: #713f12; color: #fde047; }
+    .badge-malicious { background: #7f1d1d; color: #fca5a5; }
+    .badge-unknown { background: #3f3f46; color: #e4e4e7; }
+    .badge-scanning { background: #1e3a8a; color: #93c5fd; }
+    .badge-error { background: #450a0a; color: #f87171; }
+    .vt-link {
+      color: #60a5fa;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border: 1px solid #1d4ed8;
+      border-radius: 6px;
+    }
+    .vt-link:hover { background: #1e3a8a; }
+    .empty { color: #71717a; font-size: 13px; padding: 12px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>VT Hash Checker Dashboard</h1>
+      <div class="header-meta">
+        <span class="meta-text" id="quotaSummary">Today: 0 / 500 (UTC)</span>
+        <span class="meta-text" id="cacheSummary">Cache: 0 / 512 (24h TTL)</span>
+      </div>
+    </header>
+
+    <div id="onboardingBanner" class="banner info">
+      Welcome to VT Hash Checker! Paste your VirusTotal API key below and make sure
+      <strong>Allow access to file URLs</strong> is enabled in <code>chrome://extensions</code>.
+    </div>
+
+    <div id="fileAccessWarning" class="banner warn">
+      <strong>Action required:</strong> "Allow access to file URLs" is currently disabled.
+      Open <code>chrome://extensions</code> → VT Hash Checker → Details and enable it so downloads can be hashed locally.
+    </div>
+
+    <!-- API Key Section -->
+    <section class="card">
+      <h2>VirusTotal API Key</h2>
+      <label for="apiKey">64-character Public or Premium API Key</label>
+      <input id="apiKey" type="password" placeholder="Paste your VirusTotal API key" autocomplete="off" />
+      <div class="row">
+        <button id="saveKeyBtn" class="btn-primary">Save Key</button>
+        <button id="clearKeyBtn" class="btn-secondary">Clear Key</button>
+      </div>
+      <div id="keyStatus" class="status"></div>
+    </section>
+
+    <!-- File Filtering Section -->
+    <section class="card">
+      <h2>File Filtering</h2>
+      <label class="toggle-row">
+        <input type="checkbox" id="enableAll" checked />
+        <span>Enable All (scan every downloaded file)</span>
+      </label>
+
+      <div id="filterOptions" class="filter-options disabled">
+        <div class="cat-grid">
+          <label class="cat-item">
+            <input type="checkbox" id="cat-executables" checked />
+            <div>Executables & Installers<small>.exe, .msi, .dmg, .pkg, .deb, .rpm, .apk, .dll</small></div>
+          </label>
+          <label class="cat-item">
+            <input type="checkbox" id="cat-scripts" checked />
+            <div>Scripts<small>.js, .ps1, .sh, .bat, .cmd, .vbs, .py, .jar</small></div>
+          </label>
+          <label class="cat-item">
+            <input type="checkbox" id="cat-archives" checked />
+            <div>Archives & Disk Images<small>.zip, .rar, .7z, .tar, .gz, .iso, .img</small></div>
+          </label>
+          <label class="cat-item">
+            <input type="checkbox" id="cat-documents" checked />
+            <div>Documents<small>.pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx</small></div>
+          </label>
+        </div>
+
+        <label for="customExtensions">Custom extensions (comma-separated, e.g. .bin, .wasm, .img)</label>
+        <input id="customExtensions" type="text" placeholder=".bin, .torrent, .crx" />
+      </div>
+
+      <div class="row">
+        <button id="saveFiltersBtn" class="btn-primary">Save Filter Settings</button>
+        <button id="clearCacheBtn" class="btn-secondary">Clear Hash Cache</button>
+      </div>
+      <div id="filterStatus" class="status"></div>
+    </section>
+
+    <!-- Scan History Section -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Scan History</h2>
+        <button id="clearHistoryBtn" class="btn-danger btn-sm">Clear History</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

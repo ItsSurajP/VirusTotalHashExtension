@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "VT Hash Checker",
+  "version": "0.4",
+  "permissions": [
+    "alarms",
+    "downloads",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "file:///*",
+    "https://www.virustotal.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "options_page": "dashboard.html",
+  "background": {
+    "service_worker": "background.js"
+  }
+}
