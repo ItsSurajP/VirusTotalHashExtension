@@ -21,7 +21,7 @@ Most VirusTotal browser extensions upload downloaded files for scanning, which r
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/<your-username>/vt-hash-checker.git
+   git clone https://github.com/ItsSurajP/VirusTotalHashExtension.git
    ```
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`) in your Chromium browser.
 3. Enable **Developer mode** in the top-right corner.
