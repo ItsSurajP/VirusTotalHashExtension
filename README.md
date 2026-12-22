@@ -1,5 +1,7 @@
 # VT Hash Checker
 
+[![Available in the Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Available-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/vt-hash-checker/afnbgadlpmpgmkmoopboldoehiogakne)
+
 A privacy-first Manifest V3 Chromium extension that automatically hashes downloaded files locally (SHA-256) and checks them against the [VirusTotal v3 API](https://docs.virustotal.com/reference/overview)—without uploading your files by default.
 
 ## Why?
@@ -19,23 +21,26 @@ Most VirusTotal browser extensions upload downloaded files for scanning, which r
 
 ## Installation
 
-> *Note: The Chrome Web Store listing is currently pending review. In the meantime, you can install the extension manually using the latest release.*
+### Option 1: Chrome Web Store (Recommended)
 
-### Option 1: Download the Release ZIP (Recommended)
+[![Install from Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20Extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/vt-hash-checker/afnbgadlpmpgmkmoopboldoehiogakne)
+
+Install directly in Chrome, Brave, Edge, or any other Chromium-based browser from the [Chrome Web Store](https://chromewebstore.google.com/detail/vt-hash-checker/afnbgadlpmpgmkmoopboldoehiogakne).
+
+### Option 2: Download the Release ZIP
 1. Download `vt-hash-checker-v0.4.zip` from the [Latest Release](https://github.com/ItsSurajP/VirusTotalHashExtension/releases/latest) page.
 2. Extract the ZIP archive to a permanent folder on your computer (deleting or moving the folder later will break the extension).
 3. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`) and enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder (the one containing `manifest.json`).
 
-### Option 2: Clone from Source
+### Option 3: Clone from Source
 ```bash
 git clone [https://github.com/ItsSurajP/VirusTotalHashExtension.git](https://github.com/ItsSurajP/VirusTotalHashExtension.git)
-
 ```
 
 ## Post-Installation Setup
 
-Complete these steps after loading the extension so it can hash downloads and query VirusTotal automatically.
+Complete these steps after installing the extension so it can hash downloads and query VirusTotal automatically.
 
 ### 1. Enable Local File Access (Required)
 
@@ -93,7 +98,7 @@ vt-hash-checker/
 | :--- | :--- |
 | `downloads` | Detect completed downloads and resolve their local file paths. |
 | `file:///*` | Read downloaded files locally via `fetch()` to compute SHA-256 hashes (requires manual user opt-in via **Allow access to file URLs**). |
-| `[https://www.virustotal.com/](https://www.virustotal.com/)*` | Query file hashes, upload opted-in unknown files, and poll analysis status via VirusTotal API v3. |
+| `https://www.virustotal.com/*` | Query file hashes, upload opted-in unknown files, and poll analysis status via VirusTotal API v3. |
 | `storage` | Store your API key, filter preferences, 512-hash LRU cache, scan history, and daily quota counter locally. |
 | `notifications` | Display scan verdicts, error messages, and opt-in upload prompts. |
 | `alarms` | Wake the MV3 service worker every 30 seconds to poll VirusTotal while an uploaded file is being analyzed. |
